@@ -1,5 +1,9 @@
 # Home Energy Budget
 
+[Open calculator](https://home-energy-budget.humaneadage4096.chatgpt.site)
+
+**Scenario** · Unit price rises 10% (rounded up to four decimals). The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Estimate how much each appliance adds to your electricity bill and compare the cost of different daily routines.
 
 Enter the wattage on each appliance, how long it runs each day, the number of billing days and your flat electricity rate. Pin the result, then change the hours to see what you could save. The estimate excludes fixed fees and taxes.
