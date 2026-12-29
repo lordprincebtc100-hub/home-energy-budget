@@ -44,3 +44,9 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Equivalent energy use", () => {
+  const cost = (row) => calculate([0.25, 30], [row])[0];
+  assert.equal(cost([100, 10]), "7.50");
+  assert.equal(cost([2000, 0.5]), "7.50");
+});

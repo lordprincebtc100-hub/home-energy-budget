@@ -1,10 +1,14 @@
 # Home Energy Budget
 
-## Project description
-
 Estimate how much each appliance adds to your electricity bill and compare the cost of different daily routines.
 
 Enter the wattage on each appliance, how long it runs each day, the number of billing days and your flat electricity rate. Pin the result, then change the hours to see what you could save. The estimate excludes fixed fees and taxes.
+
+## Equivalent energy use
+
+A 100 W device used for ten hours consumes the same energy as a 2,000 W device used for half an hour. At 0.25 per kWh both cost 7.50 over 30 days.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## What you can do
 
@@ -75,10 +79,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
