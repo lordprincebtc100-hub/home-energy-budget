@@ -1,12 +1,14 @@
 # Home Energy Budget
 
-**Which appliances cost the most to run?** People working from appliance labels must convert watts and hours into the units their electricity supplier charges for.
+## Project description
 
-## Project brief
+Estimate how much each appliance adds to your electricity bill and compare the cost of different daily routines.
 
-Intended users are households reviewing flat-rate electricity bills. Enter the flat price per kilowatt-hour from your bill. Use average running power and daily hours for each appliance. Use the same currency as your bill.
+Enter the wattage on each appliance, how long it runs each day, the number of billing days and your flat electricity rate. Pin the result, then change the hours to see what you could save. The estimate excludes fixed fees and taxes.
 
-**V1 must deliver** — Calculate appliance and total energy use and the flat-rate charge. Round the total after combining usage. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+## What you can do
+
+Calculate appliance and total energy use and the flat-rate charge. Round the total after combining usage. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Tiered tariffs, taxes, standing fees, solar credits and smart-meter integration. No account, cloud sync or third-party integration.
 
