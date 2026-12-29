@@ -6,7 +6,7 @@
 
 Estimate how much each appliance adds to your electricity bill and compare the cost of different daily routines.
 
-Enter the wattage on each appliance, how long it runs each day, the number of billing days and your flat electricity rate. Pin the result, then change the hours to see what you could save. The estimate excludes fixed fees and taxes.
+Enter the wattage on each appliance, how long it runs each day, the number of billing days and your flat electricity rate. Pin the result, then change the hours to see what you could save. The basic estimate excludes fixed fees and taxes; the optional two-rate scenario includes your entered daily standing charge.
 
 ## Equivalent energy use
 
@@ -16,9 +16,9 @@ A 100 W device used for ten hours consumes the same energy as a 2,000 W device u
 
 ## What you can do
 
-Calculate appliance and total energy use and the flat-rate charge. Round the total after combining usage. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+Calculate appliance and total energy use and the flat-rate charge. An optional manual two-rate scenario compares peak/off-peak usage with the same standing charge and actual total hours. Round the total after combining usage. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
-**Outside v1** — Tiered tariffs, taxes, standing fees, solar credits and smart-meter integration. No account, cloud sync or third-party integration.
+**Outside v1** — More than two tariff rates, live rates, taxes, solar credits and smart-meter integration. No account, cloud sync or third-party integration.
 
 ## Acceptance example
 
@@ -87,3 +87,16 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 ## Release and privacy
 
 Flat-rate estimates exclude taxes and fixed charges. Compare with a bill before relying on the estimate. See the [deployment, data handling and recovery checklist](RELEASE.md).
+
+## Two-rate tariff acceptance check
+
+Use the fictional worked 2 kWh/day example (100 W × 10h and 2000 W × 0.5h,
+30 days, base price 0.25/kWh). Compare a manually supplied 0.10/kWh off-peak rate,
+standing charge 0.50/day and move the second appliance's entire 0.5 daily hours
+to off-peak. All-peak estimate is 30.00 including standing charge; the two-rate
+estimate is 25.50, a difference of 4.50. Combined total is rounded only after
+summing exact scaled-integer quantities. An off-peak rate greater than peak
+may cost more; off-peak hours cannot exceed total daily hours. Inputs are
+fictional and not supplier estimates. The scenario is local-only and not saved
+in plan JSON; print or pin it if needed. Confirm your actual rates and bill
+details independently.

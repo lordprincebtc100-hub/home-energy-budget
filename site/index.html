@@ -52,6 +52,16 @@
           <button id="pin" hidden>Pin for comparison</button>
           <button id="save" hidden>Save plan</button>
           <button id="print" hidden>Print or save PDF</button>
+          <section id="tariffControls" hidden>
+            <h3>Compare a two-rate electricity tariff</h3>
+            <p><small>Uses your entered unit price as the peak rate and a manually supplied off-peak rate. Specify how many of each appliance's total daily operating hours fall in the off-peak period. No automatic tariff lookup or assumptions about a supplier.</small></p>
+            <label>Off-peak price per kWh <input id="offRate" inputmode="decimal" maxlength="30" /></label>
+            <label>Standing charge per day <input id="standing" inputmode="decimal" maxlength="30" value="0" /></label>
+            <div id="offHours"></div>
+            <button type="button" id="calculateTariff">Calculate tariff comparison</button>
+            <p id="tariffMessage" role="status" aria-live="polite"></p>
+            <p><small>The optional inputs are not saved in downloaded plans. Tax, demand charges and supplier rules are not included; confirm against your actual tariff.</small></p>
+          </section>
           <div id="comparison" hidden>
             <hr />
             <h2>Pinned plan</h2>

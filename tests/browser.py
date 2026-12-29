@@ -52,6 +52,21 @@ def check(browser, directory):
             assert page.inner_text("#result strong") == original
             assert page.pdf().startswith(b"%PDF")
             page.click("#unpin")
+            if directory.resolve().parent.name == "home-energy-budget":
+                page.fill("#offRate", "0.10")
+                page.fill("#standing", "0.50")
+                page.locator("#offHours input").nth(1).fill("0.5")
+                page.click("#calculateTariff")
+                report = page.locator("#tariffReport")
+                assert "25.50" in report.inner_text()
+                assert "30.00" in report.inner_text()
+                assert "4.50" in report.inner_text()
+                page.click("#pin")
+                assert "25.50" in page.locator("#snapshot").inner_text()
+                page.locator("#offHours input").nth(1).fill("1")
+                assert page.locator("#tariffReport").count() == 0
+                page.click("#calculateTariff")
+                assert "exceed" in page.inner_text("#tariffMessage")
             page.click("#add")
             page.locator("fieldset button").last.click()
         assert not errors, errors
