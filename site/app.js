@@ -1,3 +1,4 @@
+import { tariff } from "./tariff.js";
 import { stress, scenario, encode, decode } from "./plan.js";
 import { settings, columns, example, calculate } from "./engine.js";
 const find = (s) => document.querySelector(s);
@@ -43,6 +44,7 @@ function dirty() {
   print.hidden = true;
   find("#save").hidden = true;
   find("#pin").hidden = true;
+  find("#tariffControls").hidden = true;
   find("#add").disabled = entries.childElementCount >= 50;
 }
 function add(values = [], title = "") {
@@ -120,6 +122,7 @@ function show() {
     print.hidden = false;
     find("#save").hidden = false;
     find("#pin").hidden = false;
+    setupTariff(rows);
   } catch (e) {
     error.textContent = e.message;
     error.focus();
@@ -138,7 +141,7 @@ find("#add").onclick = () => {
 function replace(data) {
   if (
     (!find("#comparison").hidden ||
-      [...document.querySelectorAll("input")].some((i) => i.value)) &&
+      [...find("form").querySelectorAll("input")].some((i) => i.value)) &&
     !confirm("Replace all entries and remove any pinned plan?")
   )
     return false;
@@ -214,5 +217,52 @@ picker.onchange = async () => {
   } catch (e) {
     error.textContent = e instanceof SyntaxError ? "Invalid JSON plan." : e.message;
     error.focus();
+  }
+};
+
+function clearTariff() {
+  find("#tariffReport")?.remove();
+  find("#tariffMessage").textContent = "";
+}
+function setupTariff(rows) {
+  find("#offRate").value = read(find("#settings"))[0];
+  find("#standing").value = "0";
+  find("#offHours").replaceChildren(...rows.map((r,i)=>{
+    const label = element("label",(r[0].trim() || "Row " + (i+1)) + " — off-peak hours (of " + r[2] + " per day)");
+    const input = element("input");
+    input.inputMode = "decimal";
+    input.maxLength = 30;
+    input.value = "0";
+    input.oninput = clearTariff;
+    label.append(input);
+    return label;
+  }));
+  clearTariff();
+  find("#tariffControls").hidden = false;
+}
+find("#offRate").oninput = clearTariff;
+find("#standing").oninput = clearTariff;
+find("#calculateTariff").onclick = () => {
+  clearTariff();
+  try {
+    const t = tariff(read(find("#settings")),
+      Array.from(entries.children,row=>read(row).slice(1)), find("#offRate").value,
+      find("#standing").value,read(find("#offHours")));
+    const report=element("section");
+    report.id="tariffReport";
+    const headline="Two-rate bill estimate: " + t.total;
+    report.append(element("b", headline),element("p",
+      "All-peak estimate with the same standing charge: " + t.flat + " · " +
+      (t.moreExpensive ? "Extra cost: " : "Difference saved: ") + t.difference),
+      element("p","Peak usage " + t.peakEnergy + " kWh · " + t.peakCharge),
+      element("p","Off-peak usage " + t.offEnergy + " kWh · " + t.offCharge),
+      element("p","Standing charge: " + t.standing),
+      element("p","Entered rates per kWh: peak " + read(find("#settings"))[0] +
+        " · off-peak " + find("#offRate").value + " · daily standing charge " + find("#standing").value),
+      element("small","All-peak comparison holds total usage and fixed charge unchanged. Rates are user-entered; rounded bill components may differ by a cent from the combined estimate."));
+    result.append(report);
+    find("#tariffMessage").textContent=headline;
+  } catch(e) {
+    find("#tariffMessage").textContent=e.message;
   }
 };
